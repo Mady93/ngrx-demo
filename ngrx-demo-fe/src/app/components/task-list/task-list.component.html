@@ -1,0 +1,30 @@
+ <div class="task-list">
+      <h2>Le Mie Task</h2>
+      
+      <div class="stats">
+        <p>Totale: {{ (tasksCount$ | async) }}</p>
+        <p>Completate: {{ (completedTasks$ | async)?.length }}</p>
+        <p>Da fare: {{ (activeTasks$ | async)?.length }}</p>
+      </div>
+      
+      <div *ngIf="loading$ | async" class="loading">Caricamento...</div>
+      <div *ngIf="error$ | async as error" class="error">{{ error }}</div>
+      
+      <div class="tasks">
+        <div *ngFor="let task of tasks$ | async" 
+             class="task-item"
+             [class.completed]="task.completed">
+          <div class="task-content">
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+            <small>{{ task.createdAt | date:'short' }}</small>
+          </div>
+          <div class="task-actions">
+            <button (click)="toggleComplete(task.id)">
+              {{ task.completed ? '↩️ Riapri' : '✅ Completa' }}
+            </button>
+            <button (click)="deleteTask(task.id)" class="delete">🗑️ Elimina</button>
+          </div>
+        </div>
+      </div>
+    </div>

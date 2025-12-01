@@ -1,0 +1,30 @@
+<div class="task-form">
+      <h2>Aggiungi Nuova Task</h2>
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="title">Titolo:</label>
+          <input 
+            id="title"
+            type="text" 
+            [(ngModel)]="title" 
+            name="title"
+            placeholder="Es: Completare progetto"
+            required>
+        </div>
+        
+        <div class="form-group">
+          <label for="description">Descrizione:</label>
+          <textarea 
+            id="description"
+            [(ngModel)]="description" 
+            name="description"
+            placeholder="Descrivi la task..."
+            rows="3"
+            required></textarea>
+        </div>
+        
+        <button type="submit" [disabled]="!title || !description">
+          ➕ Aggiungi Task
+        </button>
+      </form>
+    </div>
